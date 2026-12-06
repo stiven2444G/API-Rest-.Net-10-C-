@@ -1,0 +1,64 @@
+@url = http://localhost:5000/api/jobs
+
+### 1. Listar todos los empleos
+GET {{url}}
+
+### 2. Consultar un empleo
+GET {{url}}/1
+
+### 3. Consultar un empleo inexistente
+GET {{url}}/999
+
+### 4. Listar empleos por páginas
+GET {{url}}?_page=1&_per_page=2
+
+### 5. Crear un empleo
+POST {{url}}
+Content-Type: application/json
+
+{
+    "title": "Desarrollador .NET",
+    "type": "Remote",
+    "description": "Desarrollo de API REST con C#",
+    "location": "Ibague, Tolima",
+    "salary": "$5.000.000 COP",
+    "company": {
+        "name": "Sirius Software",
+        "description": "Desarrollo de software empresarial",
+        "contactEmail": "empleos@siriussoftware.example",
+        "contactPhone": "300-000-0000"
+    }
+}
+
+### 6. Crear con datos inválidos
+POST {{url}}
+Content-Type: application/json
+
+{
+    "title": "",
+    "company": {
+        "contactEmail": "no-es-correo"
+    }
+}
+
+### 7. Actualizar un empleo
+PUT {{url}}/1
+Content-Type: application/json
+
+{
+    "id": "1",
+    "title": "Desarrollador Full Stack (editado)",
+    "type": "Full-Time",
+    "description": "Desarrollo avanzado con React y C#",
+    "location": "Bogota, Colombia",
+    "salary": "$6.000.000 COP",
+    "company": {
+        "name": "SiriusCode",
+        "description": "Empresa de desarrollo tecnológico",
+        "contactEmail": "empleos@siriuscode.example",
+        "contactPhone": "310-000-0000"
+    }
+}
+
+### 8. Eliminar un empleo
+DELETE {{url}}/4
